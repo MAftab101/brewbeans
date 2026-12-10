@@ -8,7 +8,6 @@ import dns from "dns";
 import connectDB from "./config/connectDB.js";
 
 import { userRouter } from "./routes/userRoutes.js";
-
 import productRoutes from "./routes/productRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 
@@ -22,15 +21,29 @@ import {
 
 const app = express();
 
+// DNS Configuration
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 // Middlewares
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL
+      ? process.env.FRONTEND_URL.split(",").map((url) => url.trim())
+      : true,
+    credentials: true,
+  }),
+);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Database Connection
-connectDB();
+// Health Check Route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "BrewBeans Backend API is Running!",
+  });
+});
 
 // User Authentication Routes
 app.use(userRouter);
@@ -48,9 +61,22 @@ app.use("/api", paymentRoutes);
 // Error Handler
 app.use(erorrHandler);
 
-// Server
+// Server Configuration
 const PORT = process.env.PORT || 5174;
 
-app.listen(PORT, () => {
-  console.log(`Server Started At ${PORT}`.yellow);
-});
+// Start Server After Database Connection
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`BrewBeans Server Started At Port ${PORT}`.yellow);
+    });
+  } catch (error) {
+    console.error("Server Startup Failed:".red, error.message);
+
+    process.exit(1);
+  }
+};
+
+startServer();
