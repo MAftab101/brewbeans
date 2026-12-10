@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5174/api",
+  baseURL: "https://brewbeans-k39m.vercel.app/api",
 });
 
 export default API;
