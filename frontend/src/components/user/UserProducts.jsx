@@ -18,9 +18,13 @@ const UserProducts = () => {
 
         const params = category === "All" ? {} : { category };
 
-        const response = await API.get("/products", { params });
+        // FIXED API ENDPOINT
+        const response = await API.get("/api/products", {
+          params,
+        });
 
         const data = response.data;
+
         const productList = Array.isArray(data) ? data : data.products || [];
 
         setProducts(productList);
@@ -74,7 +78,7 @@ const UserProducts = () => {
           ))}
         </div>
 
-        {/* Loading */}
+        {/* Loading / Error / Products */}
         {loading ? (
           <p className="py-16 text-center text-gray-500">Loading products...</p>
         ) : error ? (
@@ -84,7 +88,6 @@ const UserProducts = () => {
             No products available in this category yet.
           </p>
         ) : (
-          /* Products Grid */
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7 2xl:grid-cols-8">
             {products.map((product) => (
               <article
