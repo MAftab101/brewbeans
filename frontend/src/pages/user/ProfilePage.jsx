@@ -34,11 +34,14 @@ const ProfilePage = () => {
       }
 
       try {
-        const response = await axios.get("http://localhost:5174/user-profile", {
-          headers: {
-            Authorization: `Bearer ${token}`,
+        const response = await axios.get(
+          "https://brewbeans-k39m.vercel.app/user-profile",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
           },
-        });
+        );
 
         setProfile(response.data.user);
         updateUser(response.data.user);
@@ -95,7 +98,7 @@ const ProfilePage = () => {
       setSaving(true);
 
       const response = await axios.put(
-        "http://localhost:5174/user-profile",
+        "https://brewbeans-k39m.vercel.app/user-profile",
         {
           name: formData.name.trim(),
           number: formData.number.trim(),

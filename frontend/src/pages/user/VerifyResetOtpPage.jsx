@@ -29,7 +29,7 @@ const VerifyResetOtpPage = () => {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5174/verify-reset-otp",
+        "https://brewbeans-k39m.vercel.app/verify-reset-otp",
         { email, otp },
       );
 

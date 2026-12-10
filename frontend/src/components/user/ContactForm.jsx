@@ -51,7 +51,7 @@ const ContactForm = () => {
     try {
       // Connect your backend API here when ready.
       // Example:
-      // await axios.post("http://localhost:5174/contact", result.data);
+      // await axios.post("https://brewbeans-k39m.vercel.app/contact", result.data);
 
       toast.success("Form validated successfully!");
 

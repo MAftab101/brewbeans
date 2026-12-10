@@ -72,7 +72,7 @@ export default function SignupForm() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5174/register-user",
+        "https://brewbeans-k39m.vercel.app/register-user",
         result.data,
       );
 

@@ -39,7 +39,7 @@ const ResetPasswordPage = () => {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5174/reset-password",
+        "https://brewbeans-k39m.vercel.app/reset-password",
         {
           email,
           resetToken,

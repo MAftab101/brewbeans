@@ -91,7 +91,7 @@ const OtpPage = () => {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5174/otp-verification",
+        "https://brewbeans-k39m.vercel.app/otp-verification",
         {
           email,
           otp: enteredOtp,
@@ -129,9 +129,12 @@ const OtpPage = () => {
     try {
       setResending(true);
 
-      const response = await axios.post("http://localhost:5174/resend-otp", {
-        email,
-      });
+      const response = await axios.post(
+        "https://brewbeans-k39m.vercel.app/resend-otp",
+        {
+          email,
+        },
+      );
 
       if (response.data.success) {
         alert("New OTP sent successfully!");

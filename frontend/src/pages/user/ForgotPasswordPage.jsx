@@ -21,7 +21,7 @@ const ForgotPasswordPage = () => {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5174/forgot-password",
+        "https://brewbeans-k39m.vercel.app/forgot-password",
         { email },
       );
 
